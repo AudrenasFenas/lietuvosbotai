@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kavinė Rytas — kava ir pusryčiai Kaune (pavyzdys)</title>
+  <meta name="description" content="Demonstracinė svetainė išgalvotai kavinei „Rytas“ Kaune: meniu, darbo laikas ir užsakymas per Telegram. Sukūrė Lietuvos Botai.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#8f3d22">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238f3d22'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='Georgia'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/bot.css">
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --ink: #2a2118;
+      --muted: #5c5148;
+      --card: #fffaf3;
+      --accent: #8f3d22;
+      --line: rgba(42, 33, 24, 0.12);
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Nunito Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: var(--accent); }
+    img, svg { max-width: 100%; display: block; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 0.6rem; }
+    p { margin: 0 0 0.8rem; }
+    .demo-ribbon { position: sticky; top: 0; z-index: 30; background: #241c16; color: #fff8ee; text-align: center; font-weight: 700; font-size: 0.78rem; padding: 0.42rem 0.8rem; }
+    .demo-ribbon span { display: inline-flex; align-items: center; gap: 0.7rem; }
+    .demo-ribbon span::before, .demo-ribbon span::after { content: ""; width: 1.6rem; height: 1px; background: currentColor; opacity: 0.55; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; padding: 0.85rem 1.15rem; }
+    .back { font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+    .logo { font-family: var(--serif); font-size: 1.45rem; text-decoration: none; color: var(--ink); letter-spacing: -0.03em; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.7rem 1rem; border-radius: 999px; background: var(--accent); color: white; text-decoration: none; font-weight: 750; }
+    .btn:hover { background: #732f1a; }
+    .wrap { width: min(1040px, 100%); margin: 0 auto; padding: 0 1.15rem; }
+    .hero { display: grid; gap: 1.4rem; padding: 1rem 0 2.4rem; align-items: center; }
+    .eyebrow { color: var(--accent); font-weight: 800; margin-bottom: 0.4rem; }
+    h1 { font-size: clamp(2.5rem, 8vw, 4.6rem); }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 36rem; }
+    .scene { background: linear-gradient(180deg, #f3d3b0, #e7b089); border-radius: 28px; min-height: 240px; display: grid; place-items: center; padding: 1rem; }
+    section { padding: 2.2rem 0; scroll-margin-top: 3rem; }
+    .hero { scroll-margin-top: 3rem; }
+    .menu-grid, .split { display: grid; gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.1rem 1.15rem 1.2rem; }
+    .dish { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.38rem 0; }
+    .dish b { font-weight: 700; }
+    .dots { flex: 1; border-bottom: 1px dotted rgba(42, 33, 24, 0.35); transform: translateY(-4px); }
+    .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hours { margin: 0; }
+    .hours div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); }
+    .map { background: #efe4d4; border-radius: 18px; overflow: hidden; }
+    .map p { margin: 0; padding: 0.75rem 0.9rem; font-weight: 700; }
+    .order { display: grid; gap: 1.2rem; align-items: start; }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    .ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); cursor: pointer; font: inherit; font-weight: 750; border-radius: 999px; min-height: 42px; padding: 0.4rem 0.9rem; }
+    footer { padding: 1.5rem 0 2rem; color: var(--muted); font-size: 0.92rem; }
+    :focus-visible { outline: 3px solid #c46a3a; outline-offset: 3px; }
+    @media (min-width: 800px) {
+      .hero, .menu-grid, .split, .order { grid-template-columns: 1.1fr 0.9fr; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <p class="demo-ribbon"><span>Pavyzdys / demo</span></p>
+  <header class="top">
+    <a class="back" href="../../index.html#pavyzdziai">← Lietuvos Botai</a>
+    <a class="logo" href="#pradzia">Kavinė Rytas</a>
+    <a class="btn" href="#uzsakyti">Užsisakyti per Telegram</a>
+  </header>
+  <main id="pradzia">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Kaunas · Aukštoji g. 14</p>
+        <h1>Rytas prasideda čia</h1>
+        <p class="lead">Šviesiai skrudinta kava ir paprasti pusryčiai. Galima atsisėsti arba užsisakyti išsinešimui.</p>
+        <a class="btn" href="#uzsakyti">Užsisakyti per Telegram</a>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <svg viewBox="0 0 280 180" width="260">
+          <rect x="28" y="28" width="150" height="112" rx="8" fill="#fff7ee" opacity="0.45"/>
+          <circle cx="214" cy="46" r="18" fill="#f4e2b0"/>
+          <ellipse cx="132" cy="142" rx="58" ry="8" fill="rgba(143,61,34,.18)"/>
+          <path d="M86 78h72v36a18 18 0 0 1-18 18h-36a18 18 0 0 1-18-18V78z" fill="#fffaf3"/>
+          <path d="M158 90h14a14 14 0 0 1 0 28h-14" fill="none" stroke="#fffaf3" stroke-width="7"/>
+          <path d="M104 64c2-12 8-16 8-16M124 60c3-14 10-16 10-16" fill="none" stroke="#8f3d22" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="meniu">
+      <div class="wrap">
+        <h2>Meniu</h2>
+        <p class="note">Pusryčius gaminame iki 12:00. Apie alergenus paklauskite vietoje.</p>
+        <div class="menu-grid">
+          <article class="card">
+            <h3>Kava ir gėrimai</h3>
+            <div class="dish"><b>Espresso</b><span class="dots"></span><span class="price">2,20 €</span></div>
+            <div class="dish"><b>Americano</b><span class="dots"></span><span class="price">2,60 €</span></div>
+            <div class="dish"><b>Kapučinas</b><span class="dots"></span><span class="price">3,20 €</span></div>
+            <div class="dish"><b>Latte</b><span class="dots"></span><span class="price">3,40 €</span></div>
+            <div class="dish"><b>Flat white</b><span class="dots"></span><span class="price">3,40 €</span></div>
+            <div class="dish"><b>Filtruota kava</b><span class="dots"></span><span class="price">2,80 €</span></div>
+            <div class="dish"><b>Matcha latte</b><span class="dots"></span><span class="price">3,90 €</span></div>
+            <div class="dish"><b>Šviežios sultys</b><span class="dots"></span><span class="price">3,50 €</span></div>
+          </article>
+          <article class="card">
+            <h3>Pusryčiai ir kepykla</h3>
+            <div class="dish"><b>Avižų košė su uogomis</b><span class="dots"></span><span class="price">4,50 €</span></div>
+            <div class="dish"><b>Kiaušinienė su duona</b><span class="dots"></span><span class="price">5,90 €</span></div>
+            <div class="dish"><b>Varškėčiai su grietine</b><span class="dots"></span><span class="price">6,40 €</span></div>
+            <div class="dish"><b>Dienos sriuba</b><span class="dots"></span><span class="price">4,20 €</span></div>
+            <div class="dish"><b>Kruasanas</b><span class="dots"></span><span class="price">2,90 €</span></div>
+            <div class="dish"><b>Morkų pyragas</b><span class="dots"></span><span class="price">3,60 €</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="laikas">
+      <div class="wrap split">
+        <article class="card">
+          <h2>Darbo laikas</h2>
+          <div class="hours">
+            <div><span>I–V</span><b>7:30–19:00</b></div>
+            <div><span>VI</span><b>8:30–18:00</b></div>
+            <div><span>VII</span><b>9:00–16:00</b></div>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Kur mes</h2>
+          <div class="map">
+            <svg viewBox="0 0 320 160" role="img" aria-label="Žemėlapio iliustracija: Aukštoji g. 14, Kaunas">
+              <rect width="320" height="160" fill="#efe4d4"/>
+              <path d="M0 36h320M0 88h320M0 136h320M48 0v160M150 0v160M250 0v160" stroke="#e4d3bc" stroke-width="16"/>
+              <circle cx="168" cy="88" r="7" fill="#8f3d22"/>
+              <path d="M168 70c8 0 14 6 14 14 0 10-14 22-14 22s-14-12-14-22c0-8 6-14 14-14z" fill="#8f3d22"/>
+            </svg>
+            <p>Aukštoji g. 14, Kaunas</p>
+          </div>
+          <p class="note">Žemėlapis čia yra iliustracija, ne interaktyvus žemėlapis. Tel. +370 600 00000 (pavyzdys).</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="uzsakyti">
+      <div class="wrap order">
+        <div>
+          <h2>Užsakymas išsinešimui</h2>
+          <p>Pasirinkite gėrimą ar pusryčius mygtukais. Demonstracijoje tai pokalbio iliustracija, ne tikras Telegram botas.</p>
+          <p><a class="btn" href="#botas">Užsisakyti per Telegram</a></p>
+          <p class="note">Tikroje svetainėje šis mygtukas atidarytų kavinės botą. Čia jis atveda prie iliustracijos.</p>
+          <button class="ghost" type="button" data-bot-reset>Pradėti pokalbį iš naujo</button>
+        </div>
+        <div class="phone" id="botas" data-bot>
+          <div class="tg-top">
+            <span class="tg-ava">R</span>
+            <span><strong>Kavinė Rytas</strong><small>botas</small></span>
+          </div>
+          <div class="tg-log" aria-live="polite"></div>
+          <div class="tg-keys"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Kavinė „Rytas“. Išgalvotas verslas — pavyzdys, kurį parengė <a href="../../index.html">Lietuvos Botai</a>.</p>
+      <p>Adresas ir telefonas naudojami tik šioje demonstracijoje.</p>
+    </div>
+  </footer>
+  <script>
+    window.BOT_FLOW = {
+      start: {
+        text: "Sveiki! Čia kavinės „Rytas“ botas. Galiu priimti užsakymą išsinešimui, parodyti meniu arba darbo laiką.",
+        options: [
+          { label: "Užsakyti išsinešimui", next: "pick" },
+          { label: "Meniu", next: "menu" },
+          { label: "Darbo laikas", next: "hours" }
+        ]
+      },
+      menu: {
+        text: "Kava nuo 2,20 €. Pusryčiai iki 12:00: avižų košė 4,50 €, kiaušinienė 5,90 €, varškėčiai 6,40 €. Kepykla: kruasanas 2,90 €, morkų pyragas 3,60 €.",
+        options: [
+          { label: "Užsakyti išsinešimui", next: "pick" },
+          { label: "Darbo laikas", next: "hours" }
+        ]
+      },
+      hours: {
+        text: "Dirbame I–V 7:30–19:00, VI 8:30–18:00, VII 9:00–16:00. Adresas: Aukštoji g. 14, Kaunas.",
+        options: [
+          { label: "Užsakyti išsinešimui", next: "pick" },
+          { label: "Ačiū, užteks", next: "bye" }
+        ]
+      },
+      bye: {
+        text: "Iki pasimatymo. Jei persigalvosite, galite pradėti iš naujo.",
+        options: [{ label: "Pradėti iš naujo", next: "start" }]
+      },
+      pick: {
+        text: "Ką gaminame?",
+        options: [
+          { label: "Kapučinas", next: "size", set: ["item", "kapučinas"] },
+          { label: "Latte", next: "size", set: ["item", "latte"] },
+          { label: "Avižų košė", next: "nameFood", set: ["item", "avižų košė"] },
+          { label: "Varškėčiai", next: "nameFood", set: ["item", "varškėčiai"] }
+        ]
+      },
+      size: {
+        text: "Koks dydis?",
+        options: [
+          { label: "Mažas", next: "nameDrink", set: ["size", "mažas"] },
+          { label: "Vidutinis", next: "nameDrink", set: ["size", "vidutinis"] },
+          { label: "Didelis", next: "nameDrink", set: ["size", "didelis"] }
+        ]
+      },
+      nameDrink: {
+        text: "Kokiu vardu atsiimsite?",
+        options: [
+          { label: "Greta", next: "doneDrink", set: ["name", "Greta"] },
+          { label: "Tomas", next: "doneDrink", set: ["name", "Tomas"] }
+        ]
+      },
+      nameFood: {
+        text: "Kokiu vardu atsiimsite?",
+        options: [
+          { label: "Greta", next: "doneFood", set: ["name", "Greta"] },
+          { label: "Tomas", next: "doneFood", set: ["name", "Tomas"] }
+        ]
+      },
+      doneDrink: {
+        text: "Užsakymas priimtas: {item}, dydis — {size}. Vardas atsiėmimui: {name}. Paruošime maždaug per 12 minučių. Atsiskaityti galėsite vietoje.",
+        options: [{ label: "Naujas užsakymas", next: "start" }]
+      },
+      doneFood: {
+        text: "Užsakymas priimtas: {item}. Vardas atsiėmimui: {name}. Ruošime apie 15 minučių. Atsiskaityti galėsite vietoje.",
+        options: [{ label: "Naujas užsakymas", next: "start" }]
+      }
+    };
+  </script>
+  <script src="../../js/bot-mock.js"></script>
+</body>
+</html>

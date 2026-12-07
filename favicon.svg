@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lietuvos Botai">
+  <rect width="64" height="64" rx="16" fill="#0d5a40"/>
+  <path fill="#f4efe6" d="M16 16h30c3.9 0 7 3.1 7 7v13c0 3.9-3.1 7-7 7H29.2L20 52.2V43h-4c-3.9 0-7-3.1-7-7V23c0-3.9 3.1-7 7-7z"/>
+  <circle cx="28" cy="32.5" r="2.5" fill="#0d5a40"/>
+  <circle cx="36.5" cy="32.5" r="2.5" fill="#0d5a40"/>
+  <circle cx="45" cy="32.5" r="2.5" fill="#b8612d"/>
+</svg>

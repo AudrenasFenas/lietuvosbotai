@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grožio studija Linėja — rezervacijos Vilniuje (pavyzdys)</title>
+  <meta name="description" content="Demonstracinė svetainė išgalvotai grožio studijai „Linėja“ Vilniuje: paslaugos, kainos, galerija ir vizito rezervacija. Sukūrė Lietuvos Botai.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#7d3d46">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237d3d46'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='white' font-family='Georgia'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/bot.css">
+  <style>
+    :root {
+      --bg: #f8f4f1;
+      --ink: #2c2422;
+      --muted: #5c514e;
+      --card: #fffdfb;
+      --rose: #7d3d46;
+      --sage: #3f5c49;
+      --line: rgba(44, 36, 34, 0.1);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Manrope", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: var(--rose); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin: 0 0 0.55rem; }
+    p { margin: 0 0 0.8rem; }
+    .demo-ribbon { position: sticky; top: 0; z-index: 30; background: #2c2422; color: #f8f4f1; text-align: center; font-weight: 700; font-size: 0.78rem; padding: 0.42rem 0.8rem; }
+    .demo-ribbon span { display: inline-flex; align-items: center; gap: 0.7rem; }
+    .demo-ribbon span::before, .demo-ribbon span::after { content: ""; width: 1.6rem; height: 1px; background: currentColor; opacity: 0.5; }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.7rem 1rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--line); }
+    .back { font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+    .logo { font-family: var(--serif); font-size: 1.8rem; color: var(--ink); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.65rem 1.05rem; background: var(--rose); color: white; text-decoration: none; font-weight: 700; letter-spacing: 0.01em; }
+    .btn:hover { background: #652f37; }
+    .wrap { width: min(1000px, 100%); margin: 0 auto; padding: 0 1.2rem; }
+    .hero { padding: 2.2rem 0 1.5rem; display: grid; gap: 1rem; }
+    .eyebrow { letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; color: var(--sage); font-weight: 700; }
+    h1 { font-size: clamp(3rem, 9vw, 5.4rem); font-weight: 500; }
+    .lead { font-size: 1.08rem; color: var(--muted); max-width: 34rem; }
+    .rule { width: 72px; height: 1px; background: var(--rose); margin: 0.8rem 0 1rem; }
+    section { padding: 1.6rem 0 2rem; scroll-margin-top: 3rem; }
+    .services { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.72rem 0; border-bottom: 1px solid var(--line); }
+    .row span { color: var(--muted); }
+    .row b { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .tile { min-height: 150px; padding: 0.8rem; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; color: #2c2422; font-weight: 700; }
+    .tile svg { width: 72px; height: auto; margin-bottom: 0.4rem; }
+    .t1 { background: linear-gradient(160deg, #f3e4df, #ddc2bc); }
+    .t2 { background: linear-gradient(160deg, #e7eee8, #c9d5cb); }
+    .t3 { background: linear-gradient(200deg, #f7f1ea, #e6d5c8); }
+    .t4 { background: linear-gradient(180deg, #efe6ea, #d9c4c8); }
+    .book { display: grid; gap: 1.2rem; align-items: start; }
+    .note { color: var(--muted); font-size: 0.92rem; }
+    .ghost { background: transparent; color: var(--rose); border: 1px solid var(--rose); cursor: pointer; font: inherit; font-weight: 700; min-height: 42px; padding: 0.4rem 0.9rem; }
+    footer { padding: 1.4rem 0 2rem; color: var(--muted); font-size: 0.92rem; }
+    :focus-visible { outline: 3px solid #c98984; outline-offset: 3px; }
+    @media (min-width: 800px) {
+      .hero { grid-template-columns: 1.2fr 0.8fr; align-items: end; }
+      .book { grid-template-columns: 1fr 380px; }
+      .gallery { grid-template-columns: repeat(4, 1fr); }
+      .tile { min-height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <p class="demo-ribbon"><span>Pavyzdys / demo</span></p>
+  <header class="top">
+    <a class="back" href="../../index.html#pavyzdziai">← Lietuvos Botai</a>
+    <a class="logo" href="#pradzia">Linėja</a>
+    <a class="btn" href="#rezervacija">Rezervuoti vizitą</a>
+  </header>
+  <main id="pradzia">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Grožio studija · Vilnius</p>
+        <h1>Ramus laikas sau</h1>
+        <div class="rule"></div>
+        <p class="lead">Kirpimai, nagai ir veido priežiūra. Studijoje vienu metu dirba vienas meistras, todėl vizitą verta rezervuoti iš anksto.</p>
+        <a class="btn" href="#rezervacija">Rezervuoti vizitą</a>
+      </div>
+      <p class="note">A. Vivulskio g. 21, Vilnius<br>II–VI 10:00–19:00 · VII 10:00–15:00 · I nedirbame<br>Tel. +370 600 00000 (pavyzdys)</p>
+    </div>
+
+    <section class="services" id="paslaugos">
+      <div class="wrap">
+        <h2>Paslaugos ir kainos</h2>
+        <p class="note">Tikslią dažymo kainą pasakome pamačius plaukų ilgį.</p>
+        <div class="row"><span>Moterų kirpimas</span><b>35 €</b></div>
+        <div class="row"><span>Vyrų kirpimas</span><b>18 €</b></div>
+        <div class="row"><span>Dažymas</span><b>nuo 55 €</b></div>
+        <div class="row"><span>Šukuosena</span><b>25 €</b></div>
+        <div class="row"><span>Antakių korekcija</span><b>12 €</b></div>
+        <div class="row"><span>Blakstienų laminavimas</span><b>40 €</b></div>
+        <div class="row"><span>Manikiūras</span><b>22 €</b></div>
+        <div class="row"><span>Pedikiūras</span><b>32 €</b></div>
+        <div class="row"><span>Veido procedūra</span><b>45 €</b></div>
+      </div>
+    </section>
+
+    <section id="galerija">
+      <div class="wrap">
+        <h2>Studija</h2>
+        <p class="note">Paveikslai piešti šiai demonstracijai — tai ne nuotraukos.</p>
+        <div class="gallery" aria-hidden="true">
+          <div class="tile t1">Kirpimo zona<svg viewBox="0 0 80 40"><path d="M10 30c10-16 20-16 30 0M50 30c8-12 16-12 22 0" fill="none" stroke="#7d3d46" stroke-width="1.5"/></svg></div>
+          <div class="tile t2">Nagų stalas</div>
+          <div class="tile t3">Veido kambarys</div>
+          <div class="tile t4">Laukiamasis</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rezervacija">
+      <div class="wrap book">
+        <div>
+          <h2>Rezervacija</h2>
+          <p>Pasirinkite procedūrą, laiką ir vardą. Tai boto iliustracija, ne tikras įrašas į kalendorių.</p>
+          <p><a class="btn" href="#botas">Rezervuoti vizitą</a></p>
+          <p class="note">Tikroje svetainėje mygtukas atidarytų studijos botą. Čia jis atveda prie iliustracijos.</p>
+          <button class="ghost" type="button" data-bot-reset>Pradėti pokalbį iš naujo</button>
+        </div>
+        <div class="phone" id="botas" data-bot>
+          <div class="tg-top">
+            <span class="tg-ava">L</span>
+            <span><strong>Linėja</strong><small>botas</small></span>
+          </div>
+          <div class="tg-log" aria-live="polite"></div>
+          <div class="tg-keys"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Grožio studija „Linėja“. Išgalvotas verslas — pavyzdys, kurį parengė <a href="../../index.html">Lietuvos Botai</a>.</p>
+      <p>Adresas ir telefonas naudojami tik šioje demonstracijoje.</p>
+    </div>
+  </footer>
+  <script>
+    window.BOT_FLOW = {
+      start: {
+        text: "Sveiki, čia grožio studija „Linėja“. Kokiai procedūrai ieškote laiko?",
+        options: [
+          { label: "Manikiūras, 22 €", next: "time", set: ["service", "manikiūras"] },
+          { label: "Kirpimas, 35 €", next: "time", set: ["service", "kirpimas"] },
+          { label: "Veido procedūra, 45 €", next: "time", set: ["service", "veido procedūra"] }
+        ]
+      },
+      time: {
+        text: "Artimiausi laisvi laikai:",
+        options: [
+          { label: "Rytoj 11:00", next: "who", set: ["time", "rytoj 11:00"] },
+          { label: "Rytoj 15:00", next: "who", set: ["time", "rytoj 15:00"] },
+          { label: "Penktadienį 13:30", next: "who", set: ["time", "penktadienį 13:30"] }
+        ]
+      },
+      who: {
+        text: "Kokiu vardu registruoti?",
+        options: [
+          { label: "Aistė", next: "done", set: ["name", "Aistė"] },
+          { label: "Monika", next: "done", set: ["name", "Monika"] }
+        ]
+      },
+      done: {
+        text: "Rezervacija užfiksuota: {service}, {time}. Vardas: {name}. Priminimą atsiųsime išvakarėse. Jei reikės perkelti laiką — parašykite čia.",
+        options: [
+          { label: "Perkelti laiką", next: "move" },
+          { label: "Baigti", next: "bye" }
+        ]
+      },
+      move: {
+        text: "Perkeliame vizitą ({service}). Kuris laikas tinka vietoj „{time}“?",
+        options: [
+          { label: "Rytoj 17:00", next: "moved", set: ["time", "rytoj 17:00"] },
+          { label: "Šeštadienį 12:00", next: "moved", set: ["time", "šeštadienį 12:00"] }
+        ]
+      },
+      moved: {
+        text: "Laikas pakeistas: {service}, {time}. Vardas: {name}. Iki pasimatymo.",
+        options: [{ label: "Nauja rezervacija", next: "start" }]
+      },
+      bye: {
+        text: "Ačiū. Iki vizito.",
+        options: [{ label: "Nauja rezervacija", next: "start" }]
+      }
+    };
+  </script>
+  <script src="../../js/bot-mock.js"></script>
+</body>
+</html>
